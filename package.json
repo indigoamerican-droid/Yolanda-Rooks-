@@ -1,0 +1,21 @@
+{
+  "name": "reelchill",
+  "version": "1.0.0",
+  "description": "AI Watch Party App - Zoom-like video experience with synchronized movie watching",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "admin"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w frontend\" \"npm run dev -w backend\" \"npm run dev -w admin\"",
+    "build": "npm run build -w frontend && npm run build -w backend && npm run build -w admin",
+    "start": "npm start -w backend",
+    "test": "npm test -w frontend && npm test -w backend && npm test -w admin",
+    "lint": "npm run lint -w frontend && npm run lint -w backend && npm run lint -w admin"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
